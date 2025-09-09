@@ -67,7 +67,7 @@ export function DataCharts({ transactions }: DataChartsProps) {
                   <LineChart accessibilityLayer data={lineData} margin={{ top: 20, right: 20, left: 0, bottom: 5, }}>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                    <YAxis tickFormatter={(value) => `$${value / 1000}k`} />
+                    <YAxis tickFormatter={(value) => `₱${Number(value) / 1000}k`} />
                     <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
                     <Line dataKey="income" type="monotone" stroke="var(--color-income)" strokeWidth={2} dot={false} />
                     <Line dataKey="expenses" type="monotone" stroke="var(--color-expenses)" strokeWidth={2} dot={false} />

@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -20,7 +18,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
 
 export function ExpenseGazerApp() {
   const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
@@ -34,7 +32,7 @@ export function ExpenseGazerApp() {
     setTransactions(prev => [newTransaction, ...prev].sort((a, b) => b.date.getTime() - a.date.getTime()));
     toast({
         title: "Transaction Added",
-        description: `${transaction.description} for $${transaction.amount} has been added.`,
+        description: `${transaction.description} for ₱${transaction.amount} has been added.`,
       });
   };
 

@@ -64,7 +64,7 @@ export function TransactionTable({ transactions, onDelete, onUpdate }: Transacti
                   tx.type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                 )}>
                   {tx.type === 'income' ? '+' : '-'}
-                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(tx.amount)}
+                  {new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(tx.amount)}
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end">
