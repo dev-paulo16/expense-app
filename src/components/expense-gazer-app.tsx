@@ -8,7 +8,6 @@ import { SummaryCards } from '@/components/summary-cards';
 import { TransactionTable } from '@/components/transaction-table';
 import { TransactionModal } from '@/components/transaction-modal';
 import { DataCharts } from '@/components/data-charts';
-import { AITips } from '@/components/ai-tips';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -165,11 +164,8 @@ export function ExpenseGazerApp() {
             </CardContent>
           </Card>
 
-          <div className="grid gap-8 mt-8 md:grid-cols-2 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <DataCharts transactions={filteredTransactions} />
-            </div>
-            <AITips transactions={filteredTransactions} totalIncome={totalIncome} />
+          <div className="grid gap-8 mt-8">
+            <DataCharts transactions={filteredTransactions} />
           </div>
         </div>
       </main>
