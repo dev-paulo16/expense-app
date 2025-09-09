@@ -4,7 +4,7 @@
  * @fileOverview Analyzes spending patterns and provides personalized tips for expense management.
  *
  * - PersonalizedSpendingTipsInput: Input type for the personalizedSpendingTips function.
- * - PersonalizedSpendingTipsOutput: Output type for the personalizedSpendingTips function.
+ * - PersonalizedSpendingTipsOutput: Output type for the personalizedSpendingtips function.
  * - personalizedSpendingTips: A function that takes spending data and returns personalized tips.
  */
 
@@ -55,7 +55,7 @@ Expenses:
 - Category: {{category}}, Amount: {{amount}}
 {{/each}}
 
-Consider suggesting ways to reduce spending in specific categories, increase income, or allocate funds more effectively. Keep your response concise and easy to understand.
+Based on the data, generate a list of personalized spending tips. Ensure your response is a JSON object with a "tips" field, which is an array of strings.
 `,
 });
 
@@ -67,6 +67,9 @@ const personalizedSpendingTipsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      return { tips: [] };
+    }
+    return output;
   }
 );
