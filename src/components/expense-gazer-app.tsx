@@ -92,71 +92,69 @@ export function ExpenseGazerApp() {
 
           <Card className="mt-8">
             <CardHeader>
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <CardTitle className="font-headline text-2xl">Transactions</CardTitle>
-                  <div className="flex flex-col md:flex-row gap-2 w-full md:w-auto">
-                      <div className="relative">
-                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                          <Input
-                              placeholder="Search by name or date..."
-                              className="pl-10 w-full md:w-64"
-                              value={searchTerm}
-                              onChange={(e) => setSearchTerm(e.target.value)}
-                          />
-                      </div>
-                      <div className="flex gap-2">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <CardTitle className="font-headline text-2xl flex-shrink-0">Transactions</CardTitle>
+                    <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto items-start sm:items-center flex-wrap sm:justify-end">
+                        <div className="relative">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input
+                                placeholder="Search by name or date..."
+                                className="pl-10 w-full sm:w-48"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
                         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                          <SelectTrigger className="w-full md:w-[180px]">
-                            <Filter className="h-4 w-4 mr-2 text-muted-foreground"/>
-                            <SelectValue placeholder="Filter by category" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Categories</SelectItem>
-                            {categories.map(cat => <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>)}
-                          </SelectContent>
+                            <SelectTrigger className="w-full sm:w-auto">
+                                <Filter className="h-4 w-4 mr-2 text-muted-foreground"/>
+                                <SelectValue placeholder="Filter by category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All Categories</SelectItem>
+                                {categories.map(cat => <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>)}
+                            </SelectContent>
                         </Select>
                         <Popover>
-                          <PopoverTrigger asChild>
-                            <Button
-                              variant={"outline"}
-                              className={cn(
-                                "w-full md:w-[240px] justify-start text-left font-normal",
-                                !dateFilter && "text-muted-foreground"
-                              )}
-                            >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {dateFilter?.from ? (
-                                dateFilter.to ? (
-                                  <>
-                                    {format(dateFilter.from, "LLL dd, y")} -{" "}
-                                    {format(dateFilter.to, "LLL dd, y")}
-                                  </>
-                                ) : (
-                                  format(dateFilter.from, "LLL dd, y")
-                                )
-                              ) : (
-                                <span>Pick a date range</span>
-                              )}
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar
-                              initialFocus
-                              mode="range"
-                              defaultMonth={dateFilter?.from}
-                              selected={dateFilter}
-                              onSelect={setDateFilter}
-                              numberOfMonths={2}
-                            />
-                             <div className="p-2 border-t">
-                                <Button size="sm" variant="ghost" className="w-full justify-center" onClick={() => setDateFilter(undefined)}>Clear</Button>
-                             </div>
-                          </PopoverContent>
+                            <PopoverTrigger asChild>
+                                <Button
+                                  variant={"outline"}
+                                  className={cn(
+                                    "w-full sm:w-auto justify-start text-left font-normal",
+                                    !dateFilter && "text-muted-foreground"
+                                  )}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {dateFilter?.from ? (
+                                        dateFilter.to ? (
+                                            <>
+                                                {format(dateFilter.from, "LLL dd, y")} -{" "}
+                                                {format(dateFilter.to, "LLL dd, y")}
+                                            </>
+                                        ) : (
+                                            format(dateFilter.from, "LLL dd, y")
+                                        )
+                                    ) : (
+                                        <span>Pick a date range</span>
+                                    )}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                                <Calendar
+                                    initialFocus
+                                    mode="range"
+                                    defaultMonth={dateFilter?.from}
+                                    selected={dateFilter}
+                                    onSelect={setDateFilter}
+                                    numberOfMonths={2}
+                                />
+                                <div className="p-2 border-t">
+                                    <Button size="sm" variant="ghost" className="w-full justify-center" onClick={() => setDateFilter(undefined)}>Clear</Button>
+                                </div>
+                            </PopoverContent>
                         </Popover>
-                      </div>
-                      <TransactionModal onSave={handleAddTransaction} />
-                  </div>
-              </div>
+                        <TransactionModal onSave={handleAddTransaction} />
+                    </div>
+                </div>
             </CardHeader>
             <CardContent>
               <TransactionTable 
